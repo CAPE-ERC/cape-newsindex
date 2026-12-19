@@ -16,7 +16,7 @@ Files are read in parallel and cached, so re-runs take seconds.
 
 Developed by **CAPE Economic Research and Consulting**.
 
-**Contents:** [Install](#install) · [Quick start](#quick-start) · [What you need](#what-you-need) · [Use cases](#use-cases) · [More tools](#more-tools) · [Reference](#reference) · [Development](#development) · [Citation](#citation)
+**Contents:** [Install](#install) · [Quick start](#quick-start) · [What you need](#what-you-need) · [Use cases](#use-cases) · [More tools](#more-tools) · [Reference](#reference) · [Resources](#resources) · [Development](#development) · [Citation](#citation)
 
 ---
 
@@ -116,7 +116,7 @@ gdp_names={"Burkina Faso": "Burkina-Faso", "Cabo Verde": "Cape Verde"}   # GDP-f
 ```
 Nothing is renamed otherwise. The run suggests this line when it finds a similar name.
 
-**7. Keywords from the template.** The bundled CAPE dictionary covers 54 African countries; it is only used if you write it out.
+**7. Keywords from the template.** The bundled CAPE dictionary covers 54 African countries across 15 languages (Afrikaans, Amharic, Arabic, English, French, Kinyarwanda, Kirundi, Malagasy, Portuguese, Seychellois Creole, Somali, Spanish, Swahili, Tigrinya and Zulu); it is only used if you write it out.
 ```python
 ni.keywords_template("my_keywords.xlsx", countries=["Nigeria", "Ghana"])        # or .csv / .txt / .json
 ni.dictionary.validate(ni.dictionary.read("my_keywords.xlsx"))                  # empty groups, overlaps
@@ -354,6 +354,20 @@ Two programs read the same articles: CAPE's own EPU index and this library. With
 
 ---
 
+## Resources
+
+| Resource | What it is |
+| --- | --- |
+| [`paper/CAPEnewsindex_SSRN_Paper.pdf`](paper/CAPEnewsindex_SSRN_Paper.pdf) | The working paper: the method, a comparison with GDELT and other tools, and evidence that the library reproduces CAPE's production EPU index and agrees with central-bank indices for Nigeria and Morocco. |
+| [`CAPEnewsindex_Technical_and_User_Manual.pdf`](CAPEnewsindex_Technical_and_User_Manual.pdf) | The full technical manual: purpose and boundaries, capability comparison with other tools, the method in detail, and worked use cases. |
+| [`CAPEnewsindex_Executive_Board_Dashboard.html`](CAPEnewsindex_Executive_Board_Dashboard.html) | A static, open-in-browser demo of the kind of board-level dashboard you can build on top of `build_index` results. |
+
+### Internal tools in this repo (not part of the installed package)
+
+`app.py` (a Streamlit research UI for building and exploring indices interactively) and `build_excel_report.py` (turns a pytest JUnit XML report into a styled Excel workbook, e.g. `test_results.xlsx`) are internal CAPE ERC tools kept in the repo for convenience. They are not under `src/CAPEnewsindex/`, are not shipped in the PyPI package, and need extra dependencies (`streamlit`, `plotly`) not listed in `pyproject.toml`. Installing with `pip install CAPEnewsindex` does not need or install either of them.
+
+---
+
 ## Development
 
 ### Set up
@@ -381,8 +395,10 @@ src/CAPEnewsindex/
   _rules.py       rules="cape" / "legacy": how articles are read, de-duplicated and grouped
   _anyindex.py    lets the report/plot helpers work with any index name
   data/           keyword template, ISO country table, logo
-tests/            pytest suite; tests/data/ holds a GDP file used only by the tests
+tests/            pytest suite
+data/             gdp_ppp_2015_2025.csv -- a GDP file used by the tests and the group-index examples
 examples/         run_epu.py, test_with_drive.ipynb, sample_articles.xlsx + test_with_excel.ipynb
+paper/            CAPEnewsindex_SSRN_Paper.pdf -- the working paper (see Resources)
 ```
 
 ### Rules for changes
@@ -409,6 +425,11 @@ examples/         run_epu.py, test_with_drive.ipynb, sample_articles.xlsx + test
 ```
 CAPE Economic Research and Consulting. CAPEnewsindex: news-based uncertainty indices from
 newspaper archives. https://github.com/CAPE-ERC/cape-newsindex
+
+Akande, E., Tewogbade, S., Oluwategbe, P., Badmus, A., Adeleke, H. A. and Alobaloke, K. A.
+(2026). CAPEnewsindex: A Python Library for Building News-Based Uncertainty Indices for Any
+Country or Region, with Evidence from Africa. CAPE Economic Research and Consulting.
+(see paper/CAPEnewsindex_SSRN_Paper.pdf)
 
 Baker, S. R., Bloom, N. and Davis, S. J. (2016). Measuring Economic Policy Uncertainty.
 Quarterly Journal of Economics, 131(4), 1593–1636.
